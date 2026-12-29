@@ -5,7 +5,7 @@
       .hero in styles.css. The navy overlay keeps text readable. -#}
   <div class="container hero-inner">
     {% if section.eyebrow %}<p class="eyebrow">{{ section.eyebrow }}</p>{% endif %}
-    <h1>{{ section.headline }}</h1>
+    <h1>{% for sentence in section.headline | sentences %}<span class="hero-line">{{ sentence }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
     <p class="lead">{{ section.subtext }}</p>
     <div class="btn-row">
       <a href="{{ section.ctaLink }}" class="btn btn-primary">{{ section.ctaLabel }} {{ icon("arrow-right") }}</a>

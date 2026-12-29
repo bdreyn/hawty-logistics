@@ -469,21 +469,28 @@ a:hover {
   right: 0;
   bottom: 0;
   height: 6px;
-  background: linear-gradient(90deg, var(--color-primary) 0 30%, transparent 30%);
+  background: linear-gradient(90deg, transparent 35%, var(--color-primary) 35% 65%, transparent 65%);
 }
 
 .hero-inner {
   position: relative;
   max-width: var(--container);
+  text-align: center;
 }
 
 .hero h1 {
-  max-width: 15ch;
+  margin-inline: auto;
   margin-bottom: 1.5rem;
+}
+
+/* Each headline sentence gets its own line */
+.hero-line {
+  display: block;
 }
 
 .hero .lead {
   max-width: 40rem;
+  margin-inline: auto;
   font-size: clamp(1.1rem, 0.6vw + 1rem, 1.3rem);
   color: var(--color-text-muted);
   margin-bottom: 2.5rem;
@@ -507,6 +514,7 @@ a:hover {
 .btn-row {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
 }
 

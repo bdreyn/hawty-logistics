@@ -4,6 +4,12 @@ module.exports = function (eleventyConfig) {
 
   // "(903) 555-0123" -> "+19035550123" for tel: links. Falls back to a
   // placeholder until a real number is set in site.json.
+  // "One. Two. Three." -> ["One.", "Two.", "Three."] so each sentence of a
+  // headline can sit on its own line.
+  eleventyConfig.addFilter("sentences", (text) =>
+    String(text || "").split(/(?<=[.!?])\s+/).filter(Boolean)
+  );
+
   eleventyConfig.addFilter("telHref", (phone) => {
     const digits = String(phone || "").replace(/\D/g, "");
     if (!digits) return "+10000000000";
