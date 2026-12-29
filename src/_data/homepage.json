@@ -107,7 +107,6 @@
     {
       "type": "quote",
       "visible": true,
-      "navLabel": "Get a Quote",
       "heading": "Ready to Move? Let’s Get You a Quote.",
       "intro": "Send over your load details and we’ll get back to you fast with availability and pricing.",
       "loadTypes": [

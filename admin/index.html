@@ -3,9 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <title>Content Manager</title>
 </head>
 <body>
-  <script src="https://unpkg.com/@sveltia/cms@5.26.1/dist/sveltia-cms.js" type="module"></script>
+  <!-- Pinned version + Subresource Integrity hash: the browser refuses to run
+       the script if unpkg ever serves different bytes. When bumping the
+       version, recompute the hash:
+       curl -sL <url> | openssl dgst -sha384 -binary | openssl base64 -A -->
+  <script src="https://unpkg.com/@sveltia/cms@5.26.1/dist/sveltia-cms.js" type="module"
+          integrity="sha384-7hfFSCfS/2Qe5QzusSV8Ez7znAchBSTJbBJGc81ttgtzJKbprPZRnuY89o3LsW0p"
+          crossorigin="anonymous"></script>
 </body>
 </html>

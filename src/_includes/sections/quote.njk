@@ -16,7 +16,7 @@
         src/assets/js/contact-form.js (CONTACT_FORM_ENDPOINT). Field names
         here become the column/labels in the Formspree email. -#}
     <div class="form-card">
-      <form id="contact-form" class="quote-form" novalidate>
+      <form id="contact-form" class="quote-form" method="post" novalidate>
         <input type="hidden" name="_subject" value="New quote request — {{ site.brandName }}">
         <div class="hp-field" aria-hidden="true">
           <label for="_gotcha">Leave this field blank</label>

@@ -6,7 +6,7 @@
       {#- LOGO: set "logo" in src/_data/site.json (or CMS → Site Settings).
           If it's missing or fails to load, the text wordmark shows instead. -#}
       {% if site.logo %}
-      <img src="{{ site.logo }}" alt="{{ site.brandName }}" class="navbar-logo" width="461" height="200" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+      <img src="{{ site.logo }}" alt="{{ site.brandName }}" class="navbar-logo" width="461" height="200">
       <span class="wordmark" hidden>{{ site.brandName }}</span>
       {% else %}
       <span class="wordmark">{{ site.brandName }}</span>

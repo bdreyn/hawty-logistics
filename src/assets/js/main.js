@@ -1,6 +1,18 @@
 // Sticky navbar: mobile hamburger menu + shadow once the page scrolls.
 // Smooth scrolling itself is pure CSS (scroll-behavior in styles.css).
 document.addEventListener("DOMContentLoaded", () => {
+  // Logo fallback: if the logo image fails to load, show the text wordmark.
+  // (Done here rather than an inline onerror so the CSP can forbid inline JS.)
+  const logo = document.querySelector(".navbar-logo");
+  if (logo) {
+    const showWordmark = () => {
+      logo.hidden = true;
+      if (logo.nextElementSibling) logo.nextElementSibling.hidden = false;
+    };
+    if (logo.complete && logo.naturalWidth === 0) showWordmark();
+    else logo.addEventListener("error", showWordmark);
+  }
+
   const navbar = document.getElementById("navbar");
   const toggle = navbar && navbar.querySelector(".nav-toggle");
   const menu = document.getElementById("nav-menu");

@@ -6,6 +6,14 @@
   <title>{% if title %}{{ title }} — {{ site.brandName }}{% else %}{{ site.brandName }} | Hot Shot Trucking in Bullard, TX{% endif %}</title>
   <meta name="description" content="{{ site.description }}">
   <meta name="theme-color" content="#004369">
+  {#- Content Security Policy. GitHub Pages can't send custom headers, so
+      it's set here. Allows only this site, Google Fonts, and Formspree (form
+      submissions). Skipped under `eleventy --serve` so live reload works.
+      Adding a new third-party script/font/embed means adding it here. -#}
+  {% if eleventy.env.runMode != "serve" %}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  {% endif %}
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   {% if site.favicon %}<link rel="icon" href="{{ site.favicon }}">{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
