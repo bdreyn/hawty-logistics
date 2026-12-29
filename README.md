@@ -1,6 +1,6 @@
 # Hawty Logistics Website
 
-Placeholder one-page site for **Hawty Logistics, LLC**, built with
+One-page marketing site for **Hawty Logistics, LLC**, built with
 [Eleventy](https://www.11ty.dev/) and [Sveltia CMS](https://github.com/sveltia/sveltia-cms),
 deployed to GitHub Pages via GitHub Actions.
 
@@ -25,11 +25,13 @@ Output goes to `_site/`.
 
 Visit `/admin/` (e.g. `http://localhost:8080/admin/` locally, or
 `https://<your-domain>/admin/` in production) to log in with GitHub and edit
-the homepage content: hero text, about blurb, services list, contact section,
-and the logo — all stored in `src/_data/site.json`.
+the homepage sections (stored in `src/_data/homepage.json`) and company info
+— phone, email, USDOT/MC numbers, logo (stored in `src/_data/site.json`).
 
-Every save creates a commit to `develop`, which triggers the Cloudflare
-Pages preview deploy automatically.
+Every save commits straight to `main`, which redeploys the live site
+(hawtylogistics.com) within a minute or two — there is no review step.
+For bigger changes, work on `develop` and check the Cloudflare preview
+(https://hawty-logistics-preview.pages.dev) before merging to `main`.
 
 ### First-time CMS setup
 
@@ -51,7 +53,7 @@ submission to us.
    endpoint").
 3. Paste it into `CONTACT_FORM_ENDPOINT` in
    [`src/assets/js/contact-form.js`](src/assets/js/contact-form.js).
-4. Push to `develop` so the updated endpoint goes live on the preview.
+4. Push to `main` (or `develop` first to test on the preview).
 5. Submit the form once yourself — Formspree requires confirming the first
    submission's email address before it'll deliver future ones.
 
@@ -69,9 +71,11 @@ the top of that file for how to switch back.
 - Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
   which builds the site and publishes it via GitHub Pages.
 - In the repo's **Settings → Pages**, set the source to **GitHub Actions**.
-- No custom domain is configured yet. When one is chosen, add a `CNAME` file
-  at the repo root with the domain, and point DNS at GitHub Pages per
-  [GitHub's docs](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
+- Custom domain: `hawtylogistics.com` (and `www`), via the `CNAME` file at
+  the repo root, which `.eleventy.js` copies into `_site`. DNS points at
+  GitHub Pages; HTTPS is enforced.
+- Pushing to `develop` deploys a preview to Cloudflare Pages via
+  [`.github/workflows/preview-deploy.yml`](.github/workflows/preview-deploy.yml).
 
 ## Brand
 

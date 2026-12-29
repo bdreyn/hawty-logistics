@@ -1,54 +1,46 @@
 # Hawty Logistics, LLC — Project Status
 
-This is the **`develop`** branch: the full scaffold. Stack: Eleventy (plain
-HTML/CSS/JS, no Tailwind) + Sveltia CMS (`/admin/`) + GitHub Pages via
-GitHub Actions. Contact form posts to Formspree (`apps-script/Code.gs` is
-kept as a Google Sheets fallback, not wired up). Brand colors: primary `#1b7895`, secondary
+Live marketing site for a veteran-owned, female-owned hot shot trucking
+company in Bullard, TX. Stack: Eleventy (plain HTML/CSS/JS, no Tailwind) +
+Sveltia CMS (`/admin/`) + GitHub Pages via GitHub Actions. Contact/quote form
+posts to Formspree (`apps-script/Code.gs` is kept as a Google Sheets
+fallback, not wired up). Brand colors: primary `#1b7895`, secondary
 `#004369`.
-
-`main` carries a separate, deliberately minimal "coming soon" static page —
-see `main`'s own `CLAUDE.md` for its status.
 
 Repo remote: `https://github.com/bdreyn/hawty-logistics.git`
 
-## Status as of 2026-12-28
+## Branches & deploys
 
-- Branch split done: this branch (`develop`) holds the full scaffold —
-  reorderable/hideable homepage sections (`src/_data/homepage.json` +
-  Sveltia list widget) and a Pages collection for standalone content like
-  regulatory pages. Pushed to `origin/develop`.
-- Sveltia CMS's `backend.branch` here is set to `develop`, so CMS edits
-  commit here, not to `main`.
-- `main` has been stripped down to a minimal coming-soon page and pushed —
-  no CMS, no contact form, no Apps Script on that branch.
-- Sveltia CMS is pinned to an exact version in `admin/index.html`
-  (`@sveltia/cms@5.26.1`) so `/admin/` can't silently pick up a new or
-  compromised release. Bump it deliberately.
-- Dependency audit 2026-12-28: `npm audit fix` cleared 12 build-time vulns
-  (Eleventy 3.1.6 → 3.2.0); `npm audit` reports 0.
+- **`main`** = the live site at https://hawtylogistics.com (GitHub Pages,
+  `deploy.yml`, custom domain via root `CNAME` file copied into `_site` by
+  `.eleventy.js`; HTTPS enforced).
+- **`develop`** = staging. Pushes deploy to Cloudflare Pages at
+  https://hawty-logistics-preview.pages.dev (`preview-deploy.yml`,
+  `cloudflare/wrangler-action@v3`, secrets `CLOUDFLARE_API_TOKEN` +
+  `CLOUDFLARE_ACCOUNT_ID` — verified spelled correctly).
+- **Sveltia CMS commits straight to `main`** (`backend.branch: main` in
+  `admin/config.yml`) — owner's choice: CMS saves go live immediately, no
+  review step. That means `main` can get ahead of `develop`: before doing
+  dev work on `develop`, merge `main` into it first.
+- CMS login goes through the auth worker at
+  `sveltia-cms-auth.bdreyn.workers.dev`.
 
-## Next steps (agreed plan)
+## Site structure
 
-1. ~~Split into two branches~~ — done.
-2. ~~Add a Cloudflare Pages preview deploy on `develop`~~ — done.
-   `.github/workflows/preview-deploy.yml` deploys every push to `develop`
-   via `cloudflare/wrangler-action@v3` to Pages project
-   `hawty-logistics-preview`; secrets `CLOUDFLARE_API_TOKEN` +
-   `CLOUDFLARE_ACCOUNT_ID` verified spelled correctly, runs succeeding.
-3. When ready to launch, merge `develop → main` to replace "coming soon"
-   with the full live site.
+- Homepage sections live in `src/_data/homepage.json` (CMS list widget,
+  reorderable/hideable). Types: hero, credentials (steel-blue band), services,
+  equipment, about, quote. Navy/off-white alternation is computed by the
+  `themedSections` filter; "band" types are excluded from it.
+- Company info (phone, email, USDOT 6990971, MC-61958796, COI note, logo) in
+  `src/_data/site.json`.
+- Insurance claims shown on site: $1M auto liability, $100K cargo, COI on
+  request — confirmed by the owner. No FMCSA logo (text only, by design).
+- Standalone pages (privacy policy) in `src/pages/` via the Pages collection.
+- Sveltia CMS script is pinned (`@sveltia/cms@5.26.1` in `admin/index.html`);
+  bump deliberately.
 
-## Still open / blocking full functionality
+## Still open
 
-- Contact form posts to a real Formspree endpoint (see README). If ever
-  switched back to Apps Script, `apps-script/Code.gs` already includes the
-  `_gotcha` honeypot and `sanitizeCell` Sheets-formula guard; the fetch
-  would need `mode: "no-cors"`.
-- Real logo file present at `src/assets/img/logo.svg` but should be checked
-  against the actual brand asset before launch.
-- No custom domain chosen/wired yet — no `CNAME` file, and no `pathPrefix`
-  is currently set in `.eleventy.js`. If this deploys to the GitHub Pages
-  project subpath (`bdreyn.github.io/hawty-logistics/`) before a custom
-  domain is wired, root-relative asset/nav paths will 404 — the prior
-  scaffold hit exactly this and fixed it with an Eleventy `pathPrefix` +
-  `url` filter; apply the same fix here if needed before launch.
+- Privacy policy (`src/pages/privacy-policy.md`) is placeholder text.
+- No hero photo yet — slot is commented in `.hero` in `styles.css`.
+- Formspree free tier: 50 submissions/month.

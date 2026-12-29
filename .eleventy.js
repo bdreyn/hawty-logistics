@@ -1,9 +1,9 @@
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("admin");
+  // GitHub Pages custom domain (hawtylogistics.com) — must ship in _site.
+  eleventyConfig.addPassthroughCopy({ CNAME: "CNAME" });
 
-  // "(903) 555-0123" -> "+19035550123" for tel: links. Falls back to a
-  // placeholder until a real number is set in site.json.
   // "One. Two. Three." -> ["One.", "Two.", "Three."] so each sentence of a
   // headline can sit on its own line.
   eleventyConfig.addFilter("sentences", (text) =>
@@ -30,6 +30,8 @@ module.exports = function (eleventyConfig) {
     encodeURIComponent(String(dot || "").replace(/\D/g, ""))
   );
 
+  // "(903) 555-0123" -> "+19035550123" for tel: links. Falls back to a
+  // placeholder until a real number is set in site.json.
   eleventyConfig.addFilter("telHref", (phone) => {
     const digits = String(phone || "").replace(/\D/g, "");
     if (!digits) return "+10000000000";
