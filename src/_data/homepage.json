@@ -3,47 +3,107 @@
     {
       "type": "hero",
       "visible": true,
-      "headline": "Reliable Logistics, Delivered.",
-      "subtext": "Hawty Logistics keeps your freight moving — on time, every time. Full site coming soon.",
-      "ctaLabel": "Get In Touch",
-      "ctaLink": "#contact"
-    },
-    {
-      "type": "about",
-      "visible": true,
-      "heading": "About Us",
-      "body": "Hawty Logistics, LLC is a logistics company dedicated to dependable freight, trucking, and warehousing solutions. We're building out our full site — check back soon for more."
+      "eyebrow": "Veteran-Owned • Female-Owned • Bullard, TX",
+      "headline": "Hot Shot Hauling. Built on Grit. Delivered on Time.",
+      "subtext": "Reliable general freight, auto transport, RV hauling, and oilfield support out of East Texas. When it needs to move now, Hawty Logistics rolls.",
+      "ctaLabel": "Get a Fast Quote",
+      "ctaLink": "#quote",
+      "secondaryLabel": "Call or Text Us"
     },
     {
       "type": "services",
       "visible": true,
-      "heading": "Services",
+      "navLabel": "Services",
+      "heading": "What We Haul",
+      "intro": "No fluff, no excuses—just dependable hot shot transport tailored to your load.",
       "items": [
         {
-          "title": "Freight Shipping",
-          "description": "Dependable freight solutions tailored to your business needs."
+          "icon": "package",
+          "title": "General Freight",
+          "description": "Time-sensitive LTL, palletized goods, equipment, and job-site materials moved point-to-point without the big-carrier delays."
         },
         {
-          "title": "Trucking",
-          "description": "Point-to-point trucking with real-time tracking and updates."
+          "icon": "car",
+          "title": "Auto Transport",
+          "description": "Safe, secure hauling for cars, trucks, and light commercial vehicles—loaded carefully and delivered right to your door or lot."
         },
         {
-          "title": "Warehousing",
-          "description": "Secure, flexible storage solutions for your inventory."
+          "icon": "caravan",
+          "title": "RV & Trailer Hauling (5th Wheel & Bumper Pull)",
+          "description": "Moving a camper across Texas or bringing a new rig home? We haul both 5th wheel and bumper pull trailers. Need it parked and ready? Ask about our full RV setup add-on for an additional fee."
         },
         {
-          "title": "Logistics Consulting",
-          "description": "Expert guidance to streamline your supply chain."
+          "icon": "fuel",
+          "title": "Oilfield & Energy Freight",
+          "description": "Field-ready and responsive for urgent parts, tools, and supplies when downtime isn't an option."
         }
       ]
     },
     {
-      "type": "contact",
+      "type": "equipment",
       "visible": true,
-      "heading": "Contact Us",
-      "body": "Have a question or want a quote? Send us a message and we'll get back to you shortly.",
-      "email": "",
-      "phone": ""
+      "navLabel": "Equipment",
+      "heading": "Rigged to Work",
+      "intro": "Maintained to stay moving and built for heavy, versatile hauls.",
+      "specs": [
+        {
+          "icon": "truck",
+          "label": "Power Unit",
+          "value": "1-Ton Dually — built for stability, torque, and highway reliability"
+        },
+        {
+          "icon": "caravan",
+          "label": "Trailer",
+          "value": "36' PJ Gooseneck Trailer"
+        },
+        {
+          "icon": "ruler",
+          "label": "Deck Configuration",
+          "value": "36' total deck with a 5' bobtail/dovetail for easy loading of autos & equipment"
+        },
+        {
+          "icon": "link",
+          "label": "Hitch Capabilities",
+          "value": "Gooseneck, 5th Wheel, and Bumper Pull"
+        }
+      ],
+      "note": "Fully equipped for secure tie-downs, smooth loading, and safe transport."
+    },
+    {
+      "type": "about",
+      "visible": true,
+      "navLabel": "About",
+      "heading": "Driven by Service. Owned by a Veteran.",
+      "body": "Based right here in Bullard, TX, Hawty Logistics is a proud veteran-owned, female-owned hot shot company built on discipline, clear communication, and showing up when we say we will.\n\nWe know what's riding on every load—whether it's your family's camper, a project vehicle, or critical oilfield gear keeping a crew running. You get direct communication, honest pricing, and a driver who treats your cargo like her own.",
+      "trust": [
+        {
+          "icon": "shield",
+          "label": "Veteran & Female Owned"
+        },
+        {
+          "icon": "map-pin",
+          "label": "East Texas Based"
+        },
+        {
+          "icon": "message",
+          "label": "Direct Communication"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "visible": true,
+      "navLabel": "Get a Quote",
+      "heading": "Ready to Move? Let’s Get You a Quote.",
+      "intro": "Send over your load details and we’ll get back to you fast with availability and pricing.",
+      "loadTypes": [
+        "General Freight",
+        "Auto Transport",
+        "RV - 5th Wheel",
+        "RV - Bumper Pull",
+        "Oilfield",
+        "Other"
+      ]
     }
   ]
 }

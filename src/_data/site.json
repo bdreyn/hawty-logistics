@@ -1,6 +1,14 @@
 {
   "companyName": "Hawty Logistics, LLC",
+  "brandName": "Hawty Logistics",
   "tagline": "Veteran-owned. Mission-driven.",
+  "description": "Veteran-owned, female-owned hot shot trucking out of Bullard, TX — general freight, auto transport, RV hauling, and oilfield support.",
+  "footerTagline": "Veteran-Owned & Female-Owned Hot Shot Trucking",
+  "location": "Bullard, TX",
+  "phone": "903.484.4847",
+  "email": "",
+  "mcNumber": "",
+  "dotNumber": "",
   "logo": "/assets/img/hawty-logistics-logo-white.png",
   "favicon": "/assets/img/favicon.ico"
 }

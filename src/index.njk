@@ -1,16 +1,21 @@
 ---
 layout: base.njk
 ---
-{% for section in homepage.sections %}
-  {% if section.visible %}
-    {% if section.type == "hero" %}
-      {% include "sections/hero.njk" %}
-    {% elif section.type == "about" %}
-      {% include "sections/about.njk" %}
-    {% elif section.type == "services" %}
-      {% include "sections/services.njk" %}
-    {% elif section.type == "contact" %}
-      {% include "sections/contact.njk" %}
-    {% endif %}
+{#- Sections alternate dark (navy) / light (off-white) automatically by
+    their position among visible sections, so reordering or hiding one in
+    the CMS keeps the rhythm intact. -#}
+{% set visibleSections = homepage.sections | selectattr("visible") %}
+{% for section in visibleSections %}
+  {% set theme = "dark" if loop.index0 % 2 == 0 else "light" %}
+  {% if section.type == "hero" %}
+    {% include "sections/hero.njk" %}
+  {% elif section.type == "services" %}
+    {% include "sections/services.njk" %}
+  {% elif section.type == "equipment" %}
+    {% include "sections/equipment.njk" %}
+  {% elif section.type == "about" %}
+    {% include "sections/about.njk" %}
+  {% elif section.type == "quote" %}
+    {% include "sections/quote.njk" %}
   {% endif %}
 {% endfor %}

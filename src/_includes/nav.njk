@@ -1,19 +1,33 @@
-<header class="navbar">
-  <div class="navbar-inner">
-    <a href="/" class="navbar-brand">
+{% from "icons.njk" import icon %}
+{% set home = "" if page.url == "/" else "/" %}
+<header class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="{{ home }}#top" class="navbar-brand">
+      {#- LOGO: set "logo" in src/_data/site.json (or CMS → Site Settings).
+          If it's missing or fails to load, the text wordmark shows instead. -#}
       {% if site.logo %}
-      <img src="{{ site.logo }}" alt="{{ site.companyName }} logo" class="navbar-logo" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('sr-only');">
-      <span class="navbar-name sr-only">{{ site.companyName }}</span>
+      <img src="{{ site.logo }}" alt="{{ site.brandName }}" class="navbar-logo" width="461" height="200" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+      <span class="wordmark" hidden>{{ site.brandName }}</span>
       {% else %}
-      <span class="navbar-name">{{ site.companyName }}</span>
+      <span class="wordmark">{{ site.brandName }}</span>
       {% endif %}
     </a>
-    <nav class="navbar-links">
-      {% for section in homepage.sections %}
-        {% if section.visible and section.type != "hero" %}
-        <a href="/#{{ section.type }}">{{ section.heading }}</a>
-        {% endif %}
-      {% endfor %}
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav-toggle-open">{{ icon("menu") }}</span>
+      <span class="nav-toggle-close">{{ icon("x") }}</span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav class="nav-menu" id="nav-menu" aria-label="Main">
+      <ul role="list">
+        {% for section in homepage.sections %}
+          {% if section.visible and section.navLabel %}
+          <li><a href="{{ home }}#{{ section.type }}">{{ section.navLabel }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      <a href="{{ home }}#quote" class="btn btn-primary btn-sm">Request a Quote</a>
     </nav>
   </div>
 </header>

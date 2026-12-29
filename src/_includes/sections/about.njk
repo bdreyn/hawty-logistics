@@ -1,6 +1,21 @@
-<section id="about" class="about">
-  <div class="section-inner">
-    <h2>{{ section.heading }}</h2>
-    <p>{{ section.body }}</p>
+{% from "icons.njk" import icon %}
+<section id="about" class="section section--{{ theme }}" aria-labelledby="about-title">
+  <div class="container about-inner">
+    <div class="about-copy">
+      <h2 id="about-title">{{ section.heading }}</h2>
+      {% for paragraph in section.body.split("\n\n") %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+    </div>
+    {% if section.trust and section.trust.length %}
+    <ul class="trust-strip" role="list">
+      {% for item in section.trust %}
+      <li class="trust-item">
+        <span class="trust-icon">{{ icon(item.icon) }}</span>
+        <span>{{ item.label }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
   </div>
 </section>

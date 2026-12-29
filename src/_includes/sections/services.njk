@@ -1,13 +1,18 @@
-<section id="services" class="services">
-  <div class="section-inner">
-    <h2>{{ section.heading }}</h2>
-    <div class="services-grid">
+{% from "icons.njk" import icon %}
+<section id="services" class="section section--{{ theme }}" aria-labelledby="services-title">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="services-title">{{ section.heading }}</h2>
+      {% if section.intro %}<p class="section-intro">{{ section.intro }}</p>{% endif %}
+    </header>
+    <ul class="card-grid" role="list">
       {% for service in section.items %}
-      <div class="service-card">
+      <li class="card">
+        <span class="card-icon">{{ icon(service.icon) }}</span>
         <h3>{{ service.title }}</h3>
         <p>{{ service.description }}</p>
-      </div>
+      </li>
       {% endfor %}
-    </div>
+    </ul>
   </div>
 </section>

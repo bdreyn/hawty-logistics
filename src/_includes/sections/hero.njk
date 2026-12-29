@@ -1,7 +1,20 @@
-<section id="hero" class="hero">
-  <div class="hero-inner">
+{% from "icons.njk" import icon %}
+<section id="hero" class="section hero section--{{ theme }}">
+  {#- HERO PHOTO: drop a photo of the 1-ton dually + PJ gooseneck at
+      src/assets/img/hero.jpg, then uncomment the `--hero-image` line in
+      .hero in styles.css. The navy overlay keeps text readable. -#}
+  <div class="container hero-inner">
+    {% if section.eyebrow %}<p class="eyebrow">{{ section.eyebrow }}</p>{% endif %}
     <h1>{{ section.headline }}</h1>
-    <p>{{ section.subtext }}</p>
-    <a href="{{ section.ctaLink }}" class="btn btn-primary">{{ section.ctaLabel }}</a>
+    <p class="lead">{{ section.subtext }}</p>
+    <div class="btn-row">
+      <a href="{{ section.ctaLink }}" class="btn btn-primary">{{ section.ctaLabel }} {{ icon("arrow-right") }}</a>
+      {#- PHONE: set "phone" in src/_data/site.json (or CMS → Site Settings).
+          Until then this shows a placeholder number. -#}
+      <a href="tel:{{ site.phone | telHref }}" class="btn btn-outline">
+        {{ icon("phone") }}
+        <span>{{ section.secondaryLabel or "Call or Text Us" }}<span class="btn-sub">{{ site.phone or "(XXX) XXX-XXXX" }}</span></span>
+      </a>
+    </div>
   </div>
 </section>

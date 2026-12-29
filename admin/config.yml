@@ -21,6 +21,7 @@ collections:
             name: sections
             widget: list
             summary: "{{fields.type}} — {{fields.heading}}"
+            hint: Sections alternate navy / off-white automatically by position.
             types:
               - label: Hero
                 name: hero
@@ -28,41 +29,73 @@ collections:
                 fields:
                   - { label: Type, name: type, widget: hidden, default: hero }
                   - { label: Visible, name: visible, widget: boolean, default: true }
+                  - { label: Eyebrow Badge, name: eyebrow, widget: string, required: false }
                   - { label: Headline, name: headline, widget: string }
                   - { label: Subtext, name: subtext, widget: text }
                   - { label: Button Label, name: ctaLabel, widget: string }
-                  - { label: Button Link, name: ctaLink, widget: string, default: "#contact" }
-              - label: About
-                name: about
-                widget: object
-                fields:
-                  - { label: Type, name: type, widget: hidden, default: about }
-                  - { label: Visible, name: visible, widget: boolean, default: true }
-                  - { label: Heading, name: heading, widget: string }
-                  - { label: Body, name: body, widget: text }
+                  - { label: Button Link, name: ctaLink, widget: string, default: "#quote" }
+                  - { label: Phone Button Label, name: secondaryLabel, widget: string, default: "Call or Text Us", hint: "Number comes from Site Settings → Phone" }
               - label: Services
                 name: services
                 widget: object
                 fields:
                   - { label: Type, name: type, widget: hidden, default: services }
                   - { label: Visible, name: visible, widget: boolean, default: true }
+                  - { label: Nav Label, name: navLabel, widget: string, required: false }
                   - { label: Heading, name: heading, widget: string }
+                  - { label: Intro, name: intro, widget: text, required: false }
                   - label: Service Items
                     name: items
                     widget: list
+                    summary: "{{fields.title}}"
                     fields:
+                      - { label: Icon, name: icon, widget: select, options: [package, car, caravan, fuel, truck, ruler, link, shield, map-pin, message, phone], default: package }
                       - { label: Title, name: title, widget: string }
                       - { label: Description, name: description, widget: text }
-              - label: Contact
-                name: contact
+              - label: Equipment
+                name: equipment
                 widget: object
                 fields:
-                  - { label: Type, name: type, widget: hidden, default: contact }
+                  - { label: Type, name: type, widget: hidden, default: equipment }
                   - { label: Visible, name: visible, widget: boolean, default: true }
+                  - { label: Nav Label, name: navLabel, widget: string, required: false }
                   - { label: Heading, name: heading, widget: string }
-                  - { label: Body, name: body, widget: text }
-                  - { label: Email, name: email, widget: string, required: false }
-                  - { label: Phone, name: phone, widget: string, required: false }
+                  - { label: Intro, name: intro, widget: text, required: false }
+                  - label: Specs
+                    name: specs
+                    widget: list
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { label: Icon, name: icon, widget: select, options: [package, car, caravan, fuel, truck, ruler, link, shield, map-pin, message, phone], default: truck }
+                      - { label: Label, name: label, widget: string }
+                      - { label: Value, name: value, widget: text }
+                  - { label: Callout Note, name: note, widget: string, required: false }
+              - label: About
+                name: about
+                widget: object
+                fields:
+                  - { label: Type, name: type, widget: hidden, default: about }
+                  - { label: Visible, name: visible, widget: boolean, default: true }
+                  - { label: Nav Label, name: navLabel, widget: string, required: false }
+                  - { label: Heading, name: heading, widget: string }
+                  - { label: Body, name: body, widget: text, hint: "Leave a blank line between paragraphs." }
+                  - label: Trust Strip
+                    name: trust
+                    widget: list
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { label: Icon, name: icon, widget: select, options: [package, car, caravan, fuel, truck, ruler, link, shield, map-pin, message, phone], default: shield }
+                      - { label: Label, name: label, widget: string }
+              - label: Quote Form
+                name: quote
+                widget: object
+                fields:
+                  - { label: Type, name: type, widget: hidden, default: quote }
+                  - { label: Visible, name: visible, widget: boolean, default: true }
+                  - { label: Nav Label, name: navLabel, widget: string, required: false }
+                  - { label: Heading, name: heading, widget: string }
+                  - { label: Intro, name: intro, widget: text, required: false }
+                  - { label: Load Type Options, name: loadTypes, widget: list, field: { label: Option, name: option, widget: string } }
 
   - name: site
     label: Site Settings
@@ -71,8 +104,16 @@ collections:
         label: Company Info
         file: src/_data/site.json
         fields:
-          - { label: Company Name, name: companyName, widget: string }
+          - { label: Legal Company Name, name: companyName, widget: string }
+          - { label: Brand Name, name: brandName, widget: string }
           - { label: Tagline, name: tagline, widget: string }
+          - { label: SEO Description, name: description, widget: text }
+          - { label: Footer Tagline, name: footerTagline, widget: string }
+          - { label: Location, name: location, widget: string }
+          - { label: Phone, name: phone, widget: string, required: false, hint: "e.g. (903) 555-0123 — used for the Call or Text buttons" }
+          - { label: Email, name: email, widget: string, required: false }
+          - { label: MC Number, name: mcNumber, widget: string, required: false }
+          - { label: USDOT Number, name: dotNumber, widget: string, required: false }
           - { label: Logo, name: logo, widget: image }
           - { label: Favicon, name: favicon, widget: file }
 

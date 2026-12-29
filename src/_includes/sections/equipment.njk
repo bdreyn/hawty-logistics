@@ -1,0 +1,23 @@
+{% from "icons.njk" import icon %}
+<section id="equipment" class="section section--{{ theme }}" aria-labelledby="equipment-title">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="equipment-title">{{ section.heading }}</h2>
+      {% if section.intro %}<p class="section-intro">{{ section.intro }}</p>{% endif %}
+    </header>
+    {#- EQUIPMENT PHOTO: a side shot of the truck + trailer would sit well
+        above or beside this grid. -#}
+    <dl class="spec-grid">
+      {% for spec in section.specs %}
+      <div class="spec">
+        <span class="spec-icon">{{ icon(spec.icon or "truck") }}</span>
+        <dt>{{ spec.label }}</dt>
+        <dd>{{ spec.value }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    {% if section.note %}
+    <p class="callout">{{ icon("check") }}<span>{{ section.note }}</span></p>
+    {% endif %}
+  </div>
+</section>

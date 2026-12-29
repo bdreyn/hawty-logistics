@@ -3,24 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }}{% if title %} — {% endif %}{{ site.companyName }}</title>
-  <meta name="description" content="{{ site.tagline }}">
+  <title>{% if title %}{{ title }} — {{ site.brandName }}{% else %}{{ site.brandName }} | Hot Shot Trucking in Bullard, TX{% endif %}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="theme-color" content="#004369">
   {% if site.favicon %}<link rel="icon" href="{{ site.favicon }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
   {% include "nav.njk" %}
-  <main>
+  <main id="main">
     {{ content | safe }}
   </main>
   <footer class="site-footer">
-    <p>&copy; {{ currentYear }} {{ site.companyName }}. All rights reserved.</p>
-    {% if collections.pages.length %}
-    <p class="footer-links">
-      {% for page in collections.pages %}<a href="{{ page.url }}">{{ page.data.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
-    </p>
-    {% endif %}
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">{{ site.brandName }} <span>— {{ site.location }}</span></p>
+        <p>{{ site.footerTagline }}</p>
+        {#- MC/DOT: fill "mcNumber" / "dotNumber" in src/_data/site.json
+            (or CMS → Site Settings) and they'll appear here. -#}
+        {% if site.mcNumber or site.dotNumber %}
+        <p class="footer-authority">
+          {% if site.dotNumber %}USDOT {{ site.dotNumber }}{% endif %}{% if site.mcNumber and site.dotNumber %} · {% endif %}{% if site.mcNumber %}MC {{ site.mcNumber }}{% endif %}
+        </p>
+        {% endif %}
+      </div>
+      <div class="footer-meta">
+        {% if collections.pages.length %}
+        <p class="footer-links">
+          {% for p in collections.pages %}<a href="{{ p.url }}">{{ p.data.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+        </p>
+        {% endif %}
+        <p>&copy; {{ currentYear }} {{ site.brandName }}. All rights reserved.</p>
+      </div>
+    </div>
   </footer>
+  <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/contact-form.js" defer></script>
 </body>
 </html>
