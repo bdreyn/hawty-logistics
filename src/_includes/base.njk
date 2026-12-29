@@ -27,8 +27,11 @@
             (or CMS → Site Settings) and they'll appear here. -#}
         {% if site.mcNumber or site.dotNumber %}
         <p class="footer-authority">
-          {% if site.dotNumber %}USDOT {{ site.dotNumber }}{% endif %}{% if site.mcNumber and site.dotNumber %} · {% endif %}{% if site.mcNumber %}MC {{ site.mcNumber }}{% endif %}
+          {%- if site.dotNumber %}<a href="{{ site.dotNumber | saferUrl }}" target="_blank" rel="noopener" title="View on FMCSA SAFER">USDOT {{ site.dotNumber }}</a>{% endif %}
+          {%- if site.mcNumber and site.dotNumber %} · {% endif %}
+          {%- if site.mcNumber %}MC-{{ site.mcNumber }}{% endif -%}
         </p>
+        <p>Fully insured &amp; FMCSA registered</p>
         {% endif %}
       </div>
       <div class="footer-meta">

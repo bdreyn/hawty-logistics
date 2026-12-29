@@ -10,6 +10,26 @@ module.exports = function (eleventyConfig) {
     String(text || "").split(/(?<=[.!?])\s+/).filter(Boolean)
   );
 
+  // Visible homepage sections, each tagged with a theme that alternates
+  // dark/light. "Band" sections (e.g. the credentials strip) have their own
+  // fixed look and don't count toward the alternation.
+  const BAND_TYPES = ["credentials"];
+  eleventyConfig.addFilter("themedSections", (sections) => {
+    let i = 0;
+    return (sections || [])
+      .filter((s) => s.visible)
+      .map((s) => {
+        if (BAND_TYPES.includes(s.type)) return { ...s, theme: "band" };
+        return { ...s, theme: i++ % 2 === 0 ? "dark" : "light" };
+      });
+  });
+
+  // Public FMCSA SAFER company snapshot for a USDOT number.
+  eleventyConfig.addFilter("saferUrl", (dot) =>
+    "https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=" +
+    encodeURIComponent(String(dot || "").replace(/\D/g, ""))
+  );
+
   eleventyConfig.addFilter("telHref", (phone) => {
     const digits = String(phone || "").replace(/\D/g, "");
     if (!digits) return "+10000000000";

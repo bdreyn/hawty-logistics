@@ -2,13 +2,15 @@
 layout: base.njk
 ---
 {#- Sections alternate dark (navy) / light (off-white) automatically by
-    their position among visible sections, so reordering or hiding one in
-    the CMS keeps the rhythm intact. -#}
-{% set visibleSections = homepage.sections | selectattr("visible") %}
-{% for section in visibleSections %}
-  {% set theme = "dark" if loop.index0 % 2 == 0 else "light" %}
+    their position among visible sections (see the themedSections filter in
+    .eleventy.js), so reordering or hiding one in the CMS keeps the rhythm
+    intact. -#}
+{% for section in homepage.sections | themedSections %}
+  {% set theme = section.theme %}
   {% if section.type == "hero" %}
     {% include "sections/hero.njk" %}
+  {% elif section.type == "credentials" %}
+    {% include "sections/credentials.njk" %}
   {% elif section.type == "services" %}
     {% include "sections/services.njk" %}
   {% elif section.type == "equipment" %}

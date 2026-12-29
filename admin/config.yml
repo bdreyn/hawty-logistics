@@ -35,6 +35,15 @@ collections:
                   - { label: Button Label, name: ctaLabel, widget: string }
                   - { label: Button Link, name: ctaLink, widget: string, default: "#quote" }
                   - { label: Phone Button Label, name: secondaryLabel, widget: string, default: "Call or Text Us", hint: "Number comes from Site Settings → Phone" }
+              - label: Credentials Band
+                name: credentials
+                widget: object
+                fields:
+                  - { label: Type, name: type, widget: hidden, default: credentials }
+                  - { label: Visible, name: visible, widget: boolean, default: true }
+                  - { label: Heading, name: heading, widget: string }
+                  - { label: Coverage Items, name: items, widget: list, field: { label: Item, name: item, widget: string }, hint: "USDOT / MC numbers are added automatically from Site Settings" }
+                  - { label: Verify Link Label, name: verifyLabel, widget: string, default: "Verify on FMCSA" }
               - label: Services
                 name: services
                 widget: object
@@ -49,7 +58,7 @@ collections:
                     widget: list
                     summary: "{{fields.title}}"
                     fields:
-                      - { label: Icon, name: icon, widget: select, options: [package, car, caravan, fuel, truck, ruler, link, shield, map-pin, message, phone], default: package }
+                      - { label: Icon, name: icon, widget: select, options: [package, car, caravan, fuel, truck, ruler, link, shield, file-check, map-pin, message, phone], default: package }
                       - { label: Title, name: title, widget: string }
                       - { label: Description, name: description, widget: text }
               - label: Equipment
@@ -66,7 +75,7 @@ collections:
                     widget: list
                     summary: "{{fields.label}}"
                     fields:
-                      - { label: Icon, name: icon, widget: select, options: [package, car, caravan, fuel, truck, ruler, link, shield, map-pin, message, phone], default: truck }
+                      - { label: Icon, name: icon, widget: select, options: [package, car, caravan, fuel, truck, ruler, link, shield, file-check, map-pin, message, phone], default: truck }
                       - { label: Label, name: label, widget: string }
                       - { label: Value, name: value, widget: text }
                   - { label: Callout Note, name: note, widget: string, required: false }
@@ -84,7 +93,7 @@ collections:
                     widget: list
                     summary: "{{fields.label}}"
                     fields:
-                      - { label: Icon, name: icon, widget: select, options: [package, car, caravan, fuel, truck, ruler, link, shield, map-pin, message, phone], default: shield }
+                      - { label: Icon, name: icon, widget: select, options: [package, car, caravan, fuel, truck, ruler, link, shield, file-check, map-pin, message, phone], default: shield }
                       - { label: Label, name: label, widget: string }
               - label: Quote Form
                 name: quote
@@ -114,6 +123,7 @@ collections:
           - { label: Email, name: email, widget: string, required: false }
           - { label: MC Number, name: mcNumber, widget: string, required: false }
           - { label: USDOT Number, name: dotNumber, widget: string, required: false }
+          - { label: Insurance Note, name: coiNote, widget: string, required: false }
           - { label: Logo, name: logo, widget: image }
           - { label: Favicon, name: favicon, widget: file }
 

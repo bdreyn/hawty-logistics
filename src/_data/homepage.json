@@ -11,6 +11,16 @@
       "secondaryLabel": "Call or Text Us"
     },
     {
+      "type": "credentials",
+      "visible": true,
+      "heading": "Fully Insured & FMCSA Registered",
+      "items": [
+        "$1M Auto Liability",
+        "$100K Cargo Coverage"
+      ],
+      "verifyLabel": "Verify on FMCSA"
+    },
+    {
       "type": "services",
       "visible": true,
       "navLabel": "Services",
@@ -87,6 +97,10 @@
         {
           "icon": "message",
           "label": "Direct Communication"
+        },
+        {
+          "icon": "file-check",
+          "label": "Fully Insured & FMCSA Registered"
         }
       ]
     },
